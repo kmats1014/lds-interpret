@@ -858,6 +858,10 @@ class GraceInterpretApp {
         sampleInputText = sample.tl || sample.fallbackEn || sample.ja;
       } else if (this.settings.sourceLang === 'id') {
         sampleInputText = sample.id || sample.fallbackEn || sample.ja;
+      } else if (this.settings.sourceLang === 'pt') {
+        sampleInputText = sample.pt || sample.fallbackEn || sample.ja;
+      } else if (this.settings.sourceLang === 'es') {
+        sampleInputText = sample.es || sample.fallbackEn || sample.ja;
       }
       this.processRecognizedJapaneseSentence(sampleInputText);
     });

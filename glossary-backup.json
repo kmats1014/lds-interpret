@@ -1,8 +1,230 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-21T14:23:26.147Z",
-  "count": 826,
+  "updatedAt": "2026-12-20T09:16:00.735Z",
+  "count": 844,
   "terms": [
+    {
+      "id": "sermon-1795314796304-5",
+      "ja": "アーメン",
+      "en": "Amen",
+      "category": "worship",
+      "reading": "あーめん",
+      "variants": [],
+      "note": "祈りの結び",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314796304-4",
+      "ja": "御子の御霊",
+      "en": "his Spirit",
+      "category": "theology",
+      "reading": "みこのみたま",
+      "variants": [
+        "御子のみ魂"
+      ],
+      "note": "キリストの霊／聖霊",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314796304-3",
+      "ja": "祝福し、聖めてください",
+      "en": "bless and sanctify",
+      "category": "worship",
+      "reading": "しゅくふくしきよめてください",
+      "variants": [
+        "祝福し清めてください"
+      ],
+      "note": "聖餐配餐前の成聖の祈り",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314796304-2",
+      "ja": "御子の血の記念に",
+      "en": "in remembrance of the blood of thy Son",
+      "category": "theology",
+      "reading": "みこのちのきねんに",
+      "variants": [
+        "御子の地の記念に"
+      ],
+      "note": "キリストの十字架の流血の記念",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314796304-1",
+      "ja": "御子イエス・キリストの御名によって",
+      "en": "in the name of thy Son, Jesus Christ",
+      "category": "worship",
+      "reading": "みこいえすきりすとのみなによって",
+      "variants": [
+        "御子イエスキリストの身名によって"
+      ],
+      "note": "祈りの結びや定型祈祷文の決まり文句",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314796304-0",
+      "ja": "聖餐のぶどう酒",
+      "en": "sacramental wine",
+      "category": "worship",
+      "reading": "せいさんのぶどうしゅ",
+      "variants": [
+        "生産の葡萄酒",
+        "精算のぶどう酒"
+      ],
+      "note": "聖餐式（主の晩餐）で用いられるぶどう酒",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657865-11",
+      "ja": "聖める",
+      "en": "sanctify",
+      "category": "theology",
+      "reading": "きよめる",
+      "variants": [
+        "清める"
+      ],
+      "note": "聖餐の要素を神聖なものとして聖別すること",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657865-10",
+      "ja": "御霊",
+      "en": "his Spirit",
+      "category": "theology",
+      "reading": "みたま",
+      "variants": [
+        "身魂",
+        "見玉"
+      ],
+      "note": "聖霊（キリストの霊）",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657865-9",
+      "ja": "戒め",
+      "en": "commandments",
+      "category": "theology",
+      "reading": "いましめ",
+      "variants": [
+        "戒",
+        "今締め"
+      ],
+      "note": "神またはキリストが与えられた掟・戒律",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-8",
+      "ja": "記念",
+      "en": "remembrance",
+      "category": "worship",
+      "reading": "きねん",
+      "variants": [
+        "祈念",
+        "気兼"
+      ],
+      "note": "聖餐においてキリストの体を覚えること",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-7",
+      "ja": "御名",
+      "en": "name / the name of thy Son",
+      "category": "theology",
+      "reading": "みな / おんな",
+      "variants": [
+        "身名",
+        "実名"
+      ],
+      "note": "キリストの御名",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-6",
+      "ja": "御子イエス・キリスト",
+      "en": "thy Son, Jesus Christ",
+      "category": "theology",
+      "reading": "みこいえすきりすと",
+      "variants": [
+        "巫女イエスキリスト"
+      ],
+      "note": "三位一体の第二位格、子なる神イエス",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-5",
+      "ja": "御父",
+      "en": "the Father",
+      "category": "theology",
+      "reading": "おんちち",
+      "variants": [
+        "音痴",
+        "恩知"
+      ],
+      "note": "三位一体の第一位格、父なる神",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-4",
+      "ja": "執行した",
+      "en": "administered / did minister",
+      "category": "worship",
+      "reading": "しっこうした",
+      "variants": [
+        "失効した"
+      ],
+      "note": "儀式や聖礼典を執り行うこと",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-3",
+      "ja": "分け与えた",
+      "en": "administering",
+      "category": "worship",
+      "reading": "わけあたえた",
+      "variants": [
+        "分け与え",
+        "分けあった"
+      ],
+      "note": "聖餐の配分・配餐",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-2",
+      "ja": "キリストの肉と血",
+      "en": "flesh and blood of Christ",
+      "category": "theology",
+      "reading": "きりすとのにくとち",
+      "variants": [
+        "キリストの肉土地"
+      ],
+      "note": "聖餐式におけるキリストの体と血の象徴",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-1",
+      "ja": "祝福する",
+      "en": "bless / administer",
+      "category": "worship",
+      "reading": "しゅくふくする",
+      "variants": [
+        "宿福する"
+      ],
+      "note": "神の恵み・聖別を祈り求めること",
+      "enabled": true
+    },
+    {
+      "id": "sermon-1795314657864-0",
+      "ja": "聖餐のパン",
+      "en": "sacramental bread",
+      "category": "worship",
+      "reading": "せいさんのぱん",
+      "variants": [
+        "清算のパン",
+        "盛産のパン"
+      ],
+      "note": "聖礼典で用いられるパン",
+      "enabled": true
+    },
     {
       "id": "sermon-1795270892966-7",
       "ja": "按手任命",
@@ -6098,11 +6320,11 @@
     {
       "id": "sermon-1794718389871-29",
       "ja": "永遠の父なる神",
-      "en": "God, the Eternal Father",
+      "en": "O God, the Eternal Father",
       "category": "theology",
       "reading": "えいえんのちちなるとしかみ",
       "variants": [],
-      "note": "神格・父なる神の呼称",
+      "note": "神への呼びかけ・祈りの導入句",
       "enabled": true
     },
     {
@@ -7245,14 +7467,14 @@
     {
       "id": "imp-1794714247959-ytfc",
       "ja": "祭司",
-      "en": "priest",
+      "en": "priests / priest",
       "category": "roles",
       "reading": "さいし",
       "variants": [
         "祭祀",
         "妻子"
       ],
-      "note": "神に仕える職務",
+      "note": "聖礼典・式典を執行する聖職位",
       "enabled": true
     },
     {
@@ -7751,9 +7973,9 @@
       "ja": "長老",
       "reading": "ちょうろう",
       "variants": [],
-      "en": "Elder",
+      "en": "elders / elder",
       "category": "roles",
-      "note": "教会役員としての長老",
+      "note": "教会の職務・指導層",
       "enabled": true
     },
     {

@@ -59,6 +59,119 @@ class GraceInterpretApp {
     this.restoreSavedHistoryToStream();
     this.updateHeaderStatus();
     this.initHostPeer();
+    this.initTenantModeIfNeeded();
+    this.autoSyncOfficialGlossary();
+  }
+
+  /**
+   * URLアクセス時に最新の公式教会用語集（glossary-backup.json）を自動で取得・マージする
+   * - 別の方のPC/スマホでも手動復元なしで常に最新の辞書が反映される
+   */
+  async autoSyncOfficialGlossary() {
+    const SYNC_META_KEY = 'grace_interpret_glossary_synced_at_v1';
+    const ts = Date.now();
+    const candidates = [
+      `./glossary-backup.json?t=${ts}`,
+      `https://kmats1014.github.io/lds-interpret/glossary-backup.json?t=${ts}`,
+    ];
+
+    let data = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.terms) && json.terms.length > 0) {
+            data = json;
+            break;
+          }
+        }
+      } catch {}
+    }
+    if (!data) return;
+
+    const remoteUpdatedAt = String(data.updatedAt || '');
+    const lastSyncedAt = localStorage.getItem(SYNC_META_KEY) || '';
+    const needsSync =
+      !lastSyncedAt ||
+      (remoteUpdatedAt && remoteUpdatedAt !== lastSyncedAt) ||
+      this.glossary.length < data.terms.length;
+
+    if (!needsSync) return;
+
+    const byJa = new Map(this.glossary.map((g) => [g.ja, g]));
+    let changed = 0;
+    for (const item of data.terms) {
+      if (!item || !item.ja || !item.en) continue;
+      if (byJa.has(item.ja)) {
+        const existing = byJa.get(item.ja);
+        if (existing.en !== item.en || existing.note !== item.note) {
+          Object.assign(existing, item);
+          changed++;
+        }
+      } else {
+        this.glossary.push(item);
+        byJa.set(item.ja, item);
+        changed++;
+      }
+    }
+
+    try {
+      if (remoteUpdatedAt) localStorage.setItem(SYNC_META_KEY, remoteUpdatedAt);
+    } catch {}
+
+    if (changed > 0) {
+      this.saveGlossary();
+      this.renderGlossary();
+      console.info(`[Voxio] 公式教会用語集を自動同期しました（合計 ${this.glossary.length} 語）`);
+    }
+  }
+
+  async initTenantModeIfNeeded() {
+    const match = window.location.pathname.match(/^\/app\/([a-z0-9-]+)\/?$/i);
+    if (!match) return;
+    const slug = match[1];
+
+    try {
+      const res = await fetch(`/api/tenant/${encodeURIComponent(slug)}/config`);
+      if (res.status === 401) {
+        window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.error || '専用環境へのアクセスに失敗しました。');
+        window.location.href = '/login';
+        return;
+      }
+
+      this.tenantSlug = slug;
+      this.tenantInfo = data.tenant;
+      this.settings.churchName = data.tenant.organizationName || this.settings.churchName;
+      this.settings.roomId = `voxio-${slug}`;
+
+      this.interpreter.configure({
+        proxyMode: true,
+        tenantSlug: slug,
+        churchName: this.settings.churchName,
+      });
+
+      document.title = `${data.tenant.organizationName} — Voxio Live`;
+      const brandTitleEl = document.querySelector('.brand-title');
+      if (brandTitleEl) {
+        brandTitleEl.textContent = `Voxio Live · ${data.tenant.organizationName}`;
+      }
+
+      const talkLink = document.querySelector('a[href="./talk.html"]');
+      if (talkLink) {
+        talkLink.setAttribute('href', `/talk/${encodeURIComponent(slug)}`);
+      }
+
+      this.updateHeaderStatus();
+      this.initHostPeer();
+    } catch (err) {
+      console.error('Tenant init failed:', err);
+    }
   }
 
   initElements() {
@@ -1079,7 +1192,7 @@ class GraceInterpretApp {
       this.toggleGithubTokenVisibilityBtn.textContent = isPw ? '隠す' : '表示';
     });
 
-    this.settingsForm.addEventListener('submit', (e) => {
+    this.settingsForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       this.settings.apiKey = this.apiKeyInput.value.trim();
       this.settings.model = this.geminiModelSelect.value;
@@ -1097,6 +1210,26 @@ class GraceInterpretApp {
       );
       this.settings.githubRepo = (this.githubRepoInput?.value.trim() || 'kmats1014/lds-interpret').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
       this.settings.githubToken = this.githubTokenInput?.value.trim() || '';
+
+      if (this.tenantSlug) {
+        try {
+          const byokRes = await fetch(`/api/tenant/${encodeURIComponent(this.tenantSlug)}/byok`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ apiKey: this.settings.apiKey }),
+          });
+          if (byokRes.ok) {
+            const byokData = await byokRes.json().catch(() => ({}));
+            if (this.tenantInfo) {
+              this.tenantInfo.hasByokKey = Boolean(byokData.hasByokKey);
+              this.tenantInfo.apiMode = byokData.apiMode || 'managed';
+            }
+          }
+        } catch (err) {
+          console.warn('BYOK sync failed:', err);
+        }
+      }
+
       this.saveSettings();
       this.settingsDialog.close();
     });
